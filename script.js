@@ -109,7 +109,7 @@ const BUSINESS_WHATSAPP_NUMBERS = [
         ? "Confirm the 50% deposit amount with Home Crown on WhatsApp."
         : `Estimated 50% deposit: ₩${new Intl.NumberFormat("ko-KR").format(depositAmount)}. This estimate uses the selected budget midpoint; confirm the final amount on WhatsApp.`;
       const whatsappLinks = BUSINESS_WHATSAPP_NUMBERS.map(({ number, label }) => `<a href="https://wa.me/${number}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">WhatsApp · ${label} ↗</a>`).join("");
-      success.innerHTML = `Thanks, ${escapeHtml(newBooking.name)}! Your request is saved on this device.
+      success.innerHTML = `Thanks, ${escapeHtml(newBooking.name)}!.
         <div class="deposit-payment-demo">
           <strong>Demo payment instructions</strong>
           <p class="deposit-demo-warning">This is a dummy account for demonstration only. Do not transfer real money.</p>
