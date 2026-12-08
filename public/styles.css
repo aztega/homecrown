@@ -1694,6 +1694,46 @@ h1 em {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.booking-success .deposit-payment-demo {
+  margin-top: 12px;
+  padding: 12px;
+  color: #412760;
+  background: #fff;
+  border: 1px solid #d9c8ea;
+  border-radius: 8px;
+}
+.booking-success .deposit-payment-demo > strong {
+  display: block;
+}
+.booking-success .deposit-payment-demo p {
+  margin: 8px 0 0;
+}
+.booking-success .deposit-payment-demo .deposit-demo-warning {
+  color: #8d263d;
+  font-weight: 700;
+}
+.booking-success .deposit-account {
+  margin-top: 10px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: minmax(100px, 0.6fr) 1.4fr;
+  gap: 6px 12px;
+  background: #f7f3fa;
+  border-radius: 6px;
+}
+.booking-success .deposit-account span {
+  color: #736a7b;
+}
+.booking-success .deposit-account strong,
+.booking-success .deposit-account code {
+  color: #342343;
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.booking-success .deposit-account code {
+  user-select: all;
+  word-break: break-all;
+}
 .promise {
   padding: 75px 24px;
   color: white;

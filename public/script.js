@@ -62,10 +62,27 @@ document.querySelector("#bookingForm").addEventListener("submit", (event) => {
     return;
   }
 
-  const message = `Hi Home Crown! I'd love to book ${newBooking.service} on ${newBooking.date}. My name is ${newBooking.name}, I'm in ${newBooking.location}. My WhatsApp number is ${newBooking.phone}.`;
+  const budget = fields.get("budget");
+  const depositAmount = budget === "₩50,000–70,000" ? 30000 : budget === "₩70,000–100,000" ? 42500 : null;
+  const depositEstimate = depositAmount === null
+    ? "Please confirm the 50% deposit amount with Home Crown on WhatsApp."
+    : `Estimated 50% deposit: ₩${new Intl.NumberFormat("ko-KR").format(depositAmount)} (based on the midpoint of the selected budget; confirm the final amount on WhatsApp).`;
+  const message = `Hi Home Crown! I'd love to book ${newBooking.service} on ${newBooking.date}. My name is ${newBooking.name}, I'm in ${newBooking.location}. My WhatsApp number is ${newBooking.phone}. ${depositEstimate} After confirming the final quote and making the transfer, I'll send a screenshot here.`;
   const success = document.querySelector("#bookingSuccess");
-  const whatsappLinks = BUSINESS_WHATSAPP_NUMBERS.map(({ number, label }) => `<a href="https://wa.me/${number}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">Chat with Home Crown · ${label} ↗</a>`).join("");
-  success.innerHTML = `Thanks, ${escapeHtml(newBooking.name)}! Your request is saved on this device. Choose a WhatsApp number and tap Send to share it with us:<span class="whatsapp-options">${whatsappLinks}</span>`;
+  const depositDisplay = depositAmount === null
+    ? "Confirm the 50% deposit amount with Home Crown on WhatsApp."
+    : `Estimated 50% deposit: ₩${new Intl.NumberFormat("ko-KR").format(depositAmount)}. This estimate uses the selected budget midpoint; confirm the final amount on WhatsApp.`;
+  const whatsappLinks = BUSINESS_WHATSAPP_NUMBERS.map(({ number, label }) => `<a href="https://wa.me/${number}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener noreferrer">WhatsApp · ${label} ↗</a>`).join("");
+  success.innerHTML = `Thanks, ${escapeHtml(newBooking.name)}! Your request is saved on this device.
+    <div class="deposit-payment-demo">
+      <strong>Demo payment instructions</strong>
+      <p class="deposit-demo-warning">This is a dummy account for demonstration only. Do not transfer real money.</p>
+      <p>${depositDisplay}</p>
+      <div class="deposit-account"><span>Bank</span><strong>KB Bank</strong><span>Account name</span><strong>HomeCrown</strong><span>Account number</span><code>01888378934334</code></div>
+      <p>For a real booking, confirm the final price and official payment details with Home Crown, pay the 50% deposit before your appointment, then attach the transfer screenshot in WhatsApp.</p>
+    </div>
+    <p>Choose a WhatsApp number to share your request and, after payment, its screenshot:</p>
+    <span class="whatsapp-options">${whatsappLinks}</span>`;
   success.classList.add("show");
 });
 

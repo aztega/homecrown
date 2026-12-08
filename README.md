@@ -13,7 +13,7 @@ Customers enter their name, WhatsApp number, preferred style and date, Sokcho ne
 - +82 10-2604-2212
 - +82 10-2039-3180
 
-The customer chooses a number and taps **Send** in WhatsApp. Messages are not sent automatically, and booking requests are not stored centrally or sent to Firebase. Connect a backend before relying on the form to receive or manage real bookings.
+The confirmation also shows demo transfer instructions and estimates a 50% deposit from the midpoint of the selected budget range: ₩30,000 for ₩50,000–70,000 or ₩42,500 for ₩70,000–100,000. If the customer chooses “Not sure yet,” it asks them to confirm the amount on WhatsApp. **The displayed bank account is dummy data for demonstration only. Customers must not transfer real money to it.** For real bookings, confirm the final price and verified payment details first, pay the deposit before the appointment, and attach the transfer screenshot in a WhatsApp chat. Messages are not sent automatically, payments are not processed by the site, and booking requests are not stored centrally or sent to Firebase. Connect a backend before relying on the form to receive or manage real bookings.
 
 ## Admin access
 
