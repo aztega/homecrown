@@ -42,13 +42,7 @@ Open [`public/index.html`](./public/index.html) in a browser to preview the publ
 
 ### Deploy automatically when pushing to GitHub
 
-The GitHub Actions workflow in [`.github/workflows/deploy-firebase-hosting.yml`](./.github/workflows/deploy-firebase-hosting.yml) deploys `public/` to the live Firebase site after each push to `main`. To enable it, add a repository secret named `FIREBASE_SERVICE_ACCOUNT`:
-
-1. In Google Cloud Console for project `home-crown`, create a service account and grant it the **Firebase Hosting Admin** role.
-2. Create a JSON key for that service account.
-3. In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**. Set the name to `FIREBASE_SERVICE_ACCOUNT` and paste in the full JSON key contents.
-
-Keep the key only in GitHub Secrets; do not commit it to the repository or share it in chat. After the secret is configured, push changes to `main` and check the repository's **Actions** tab for deployment status. The site is public, so successful deployments are visible to anyone with its link.
+The GitHub Actions workflow in [`.github/workflows/firebase-hosting-merge.yml`](./.github/workflows/firebase-hosting-merge.yml) deploys `public/` to the live Firebase site after each push to `main`. The Firebase CLI has created the service account and stored its key in the GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_HOME_CROWN`; keep that key in GitHub Secrets and never commit or share it. Check the repository's **Actions** tab for deployment status. The site is public, so successful deployments are visible to anyone with its link.
 
 For a one-time manual deploy after Firebase CLI sign-in, run this from the project folder:
 
