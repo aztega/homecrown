@@ -40,18 +40,22 @@ The original local dashboard prototype is also present in the project-root [`ind
 
 Open [`public/index.html`](./public/index.html) in a browser to preview the public page.
 
-After Firebase CLI sign-in, deploy updates from the project folder with:
+### Deploy automatically when pushing to GitHub
+
+The GitHub Actions workflow in [`.github/workflows/deploy-firebase-hosting.yml`](./.github/workflows/deploy-firebase-hosting.yml) deploys `public/` to the live Firebase site after each push to `main`. To enable it, add a repository secret named `FIREBASE_SERVICE_ACCOUNT`:
+
+1. In Google Cloud Console for project `home-crown`, create a service account and grant it the **Firebase Hosting Admin** role.
+2. Create a JSON key for that service account.
+3. In the GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**. Set the name to `FIREBASE_SERVICE_ACCOUNT` and paste in the full JSON key contents.
+
+Keep the key only in GitHub Secrets; do not commit it to the repository or share it in chat. After the secret is configured, push changes to `main` and check the repository's **Actions** tab for deployment status. The site is public, so successful deployments are visible to anyone with its link.
+
+For a one-time manual deploy after Firebase CLI sign-in, run this from the project folder:
 
 ```sh
 npx --yes firebase-tools@latest deploy --only hosting --project home-crown
 ```
 
-To automatically publish changes in `public/` to the live site as you save, run this from the project folder and leave it running:
-
-```sh
-node watch-deploy.js
-```
-
-The watcher deploys once when it starts, then deploys again after changes settle. Stop it with **Ctrl+C**. It watches `public/` because that is the directory Firebase Hosting serves; changes to the root-level prototype files are not included. Live deploys are public, so use this only when you want every saved change published.
+The local watcher in [`watch-deploy.js`](./watch-deploy.js) is optional; it publishes changes in `public/` as you save when you run `node watch-deploy.js`.
 
 Firebase Hosting is configured to revalidate site files instead of keeping stale cached copies. A local `file://` preview does not update when Hosting is deployed; use the live URL. If an already-open browser tab still shows an older copy, hard refresh it (Cmd+Shift+R on macOS).
