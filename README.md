@@ -45,3 +45,5 @@ After Firebase CLI sign-in, deploy updates from the project folder with:
 ```sh
 npx --yes firebase-tools@latest deploy --only hosting --project home-crown
 ```
+
+Firebase Hosting is configured to revalidate site files instead of keeping stale cached copies. A local `file://` preview does not update when Hosting is deployed; use the live URL. If an already-open browser tab still shows an older copy, hard refresh it (Cmd+Shift+R on macOS).
