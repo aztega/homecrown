@@ -46,4 +46,12 @@ After Firebase CLI sign-in, deploy updates from the project folder with:
 npx --yes firebase-tools@latest deploy --only hosting --project home-crown
 ```
 
+To automatically publish changes in `public/` to the live site as you save, run this from the project folder and leave it running:
+
+```sh
+node watch-deploy.js
+```
+
+The watcher deploys once when it starts, then deploys again after changes settle. Stop it with **Ctrl+C**. It watches `public/` because that is the directory Firebase Hosting serves; changes to the root-level prototype files are not included. Live deploys are public, so use this only when you want every saved change published.
+
 Firebase Hosting is configured to revalidate site files instead of keeping stale cached copies. A local `file://` preview does not update when Hosting is deployed; use the live URL. If an already-open browser tab still shows an older copy, hard refresh it (Cmd+Shift+R on macOS).
