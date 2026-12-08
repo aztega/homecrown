@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17121c">
+  <title>Home Crown Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    [hidden] { display: none !important; }
+    .admin-login {
+      min-height: 100vh;
+      padding: 28px 20px;
+      display: grid;
+      place-items: center;
+      background: #f5f1f8;
+    }
+    .admin-login-card {
+      width: min(100%, 420px);
+      padding: 34px;
+      background: white;
+      border: 1px solid #e9e3ef;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(48, 28, 67, 0.1);
+    }
+    .admin-login-brand {
+      margin-bottom: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #251c2e;
+      text-decoration: none;
+      font: 600 18px var(--serif);
+    }
+    .admin-login-brand span {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: #7548a5;
+      border-radius: 10px;
+    }
+    .admin-login-brand svg { width: 20px; }
+    .admin-login h1 {
+      margin: 0;
+      color: #251c2e;
+      font: 500 32px var(--serif);
+    }
+    .admin-login-copy {
+      margin: 8px 0 24px;
+      color: #77707e;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .admin-login .field { margin-top: 15px; }
+    .admin-login .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #4a4052;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .admin-login .field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #e3dce9;
+      border-radius: 8px;
+      font: 13px var(--sans);
+    }
+    .admin-login .btn { width: 100%; margin-top: 21px; }
+    .login-status {
+      min-height: 20px;
+      margin: 13px 0 0;
+      color: #963b54;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .admin-auth-note {
+      margin: 18px 0 0;
+      color: #817989;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .admin-top .btn { cursor: pointer; }
+    .data-note a { color: #663b96; }
+    @media (max-width: 640px) {
+      .admin-login-card { padding: 26px 22px; }
+      .admin-top { height: auto; min-height: 68px; padding: 12px 18px; }
+      .admin-top-left { gap: 10px; }
+      .admin-top .admin-label { display: none; }
+      .admin-top .admin-date { display: none; }
+      .admin-content { padding: 25px 16px 40px; }
+      .admin-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .admin-controls { flex-wrap: wrap; }
+      .table-tools { align-items: stretch; flex-direction: column; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="admin-login" id="loginView">
+    <div class="admin-login-card">
+      <a class="admin-login-brand" href="/" aria-label="Home Crown home">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17.5 2.8 7l5.1 4.2L12 3l4.1 8.2L21.2 7 20 17.5H4Z"/><path d="M5 20h14"/></svg></span>
+        Home Crown
+      </a>
+      <h1>Admin sign in</h1>
+      <p class="admin-login-copy">Sign in to view the Home Crown dashboard.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminUsername">Username</label>
+          <input id="adminUsername" name="username" autocomplete="username" value="admin" required>
+        </div>
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-dark" id="loginButton" type="submit">Sign in <span>→</span></button>
+        <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+      <p class="admin-auth-note">The project owner must enable Email/Password sign-in and create the admin account in Firebase Authentication. See the README for setup.</p>
+    </div>
+  </main>
+
+  <section class="admin-view" id="adminDashboard" aria-label="Home Crown admin dashboard">
+    <div class="admin-top">
+      <div class="admin-top-left">
+        <a class="brand" href="/" aria-label="Home Crown home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17.5 2.8 7l5.1 4.2L12 3l4.1 8.2L21.2 7 20 17.5H4Z"/><path d="M5 20h14"/></svg></span><span class="admin-wordmark">Home Crown</span></a>
+        <span class="admin-label">Admin dashboard</span>
+      </div>
+      <div class="admin-top-left"><span class="admin-date" id="adminDate"></span><button type="button" class="btn btn-line" id="signOutButton" style="min-height:34px;padding:0 12px;font-size:10px">Sign out</button></div>
+    </div>
+    <div class="admin-content">
+      <div class="admin-heading">
+        <div><h1>Good morning, Crown team</h1><p>Your business at a glance. Here's how Home Crown is growing in Sokcho.</p></div>
+        <div class="admin-controls"><select class="select-sm" aria-label="Dashboard period"><option>Last 30 days</option><option>Last 90 days</option><option>This year</option></select><button class="btn btn-dark" type="button" id="exportBookings" style="min-height:34px;padding:0 12px;font-size:10px">↓ Export bookings</button></div>
+      </div>
+      <div class="admin-grid">
+        <article class="metric-card"><div class="metric-top"><span class="metric-name">Booking requests</span><span class="metric-icon">▣</span></div><div class="metric-value" id="metricBookings">38</div><div class="metric-trend"><b>↑ 18%</b> vs. previous month</div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-name">Estimated revenue</span><span class="metric-icon">₩</span></div><div class="metric-value">₩2.84m</div><div class="metric-trend"><b>↑ 12%</b> vs. previous month</div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-name">Average booking value</span><span class="metric-icon">↗</span></div><div class="metric-value">₩74,700</div><div class="metric-trend">Style price, before travel fee</div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-name">Repeat customers</span><span class="metric-icon">↻</span></div><div class="metric-value">64%</div><div class="metric-trend"><b>↑ 6%</b> returning for another style</div></article>
+      </div>
+      <div class="admin-panels">
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Bookings &amp; revenue</h2><p>Monthly performance overview · illustrative sample data</p></div><div class="chart-legend"><span>Revenue</span><span>Bookings</span></div></div>
+          <div class="chart-wrap"><div class="y-axis"><span>₩3m</span><span>₩2m</span><span>₩1m</span><span>₩0</span></div><div class="chart" aria-label="Sample bar chart showing revenue and bookings across seven months">
+            <div class="bar-group"><div class="bar-pair"><i class="bar" style="height:34%"></i><i class="bar alt" style="height:28%"></i></div><span class="bar-month">Jun</span></div>
+            <div class="bar-group"><div class="bar-pair"><i class="bar" style="height:42%"></i><i class="bar alt" style="height:35%"></i></div><span class="bar-month">Jul</span></div>
+            <div class="bar-group"><div class="bar-pair"><i class="bar" style="height:51%"></i><i class="bar alt" style="height:42%"></i></div><span class="bar-month">Aug</span></div>
+            <div class="bar-group"><div class="bar-pair"><i class="bar" style="height:49%"></i><i class="bar alt" style="height:40%"></i></div><span class="bar-month">Sep</span></div>
+            <div class="bar-group"><div class="bar-pair"><i class="bar" style="height:66%"></i><i class="bar alt" style="height:56%"></i></div><span class="bar-month">Oct</span></div>
+            <div class="bar-group"><div class="bar-pair"><i class="bar" style="height:74%"></i><i class="bar alt" style="height:63%"></i></div><span class="bar-month">Nov</span></div>
+            <div class="bar-group"><div class="bar-pair"><i class="bar" style="height:88%"></i><i class="bar alt" style="height:75%"></i></div><span class="bar-month">Dec</span></div>
+          </div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Where customers find us</h2><p>Booking source · sample mix</p></div><span class="admin-label">This month</span></div>
+          <div class="breakdown">
+            <div class="breakdown-item"><span class="breakdown-label">TikTok</span><span class="breakdown-value">46%</span><div class="progress"><span style="width:46%"></span></div></div>
+            <div class="breakdown-item"><span class="breakdown-label">Friend referral</span><span class="breakdown-value">32%</span><div class="progress"><span style="width:32%"></span></div></div>
+            <div class="breakdown-item"><span class="breakdown-label">WhatsApp</span><span class="breakdown-value">14%</span><div class="progress"><span style="width:14%"></span></div></div>
+            <div class="breakdown-item"><span class="breakdown-label">Other</span><span class="breakdown-value">8%</span><div class="progress"><span style="width:8%"></span></div></div>
+          </div>
+        </section>
+      </div>
+      <div class="lower-panels">
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Recent bookings</h2><p>Sample appointments for dashboard preview</p></div><div class="table-tools"><input id="bookingSearch" class="search-input" type="search" placeholder="Search bookings…" aria-label="Search bookings"><select id="statusFilter" class="select-sm" aria-label="Filter bookings"><option value="all">All status</option><option>Pending</option><option>Confirmed</option><option>Completed</option></select></div></div>
+          <div class="table-scroll"><table><thead><tr><th>Customer</th><th>Style</th><th>Date</th><th>Location</th><th>Est. price</th><th>Status</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Business snapshot</h2><p>Beachhead market &amp; unit economics · planning estimates</p></div><span class="admin-label">Sokcho</span></div>
+          <div class="insight-list">
+            <div class="insight"><span class="insight-dot"></span><div><strong>300+ potential customers</strong><p>African community residents in Sokcho — the initial serviceable market.</p></div></div>
+            <div class="insight"><span class="insight-dot"></span><div><strong>₩135m–₩390m annual beachhead</strong><p>Illustrative market range; mid-case estimate around ₩250m annually.</p></div></div>
+            <div class="insight"><span class="insight-dot"></span><div><strong>₩350k LTV · ₩5k–₩30k CAC</strong><p>Illustrative lifetime value and acquisition cost assumptions, not actuals.</p></div></div>
+            <div class="insight"><span class="insight-dot"></span><div><strong>Save the Seoul trip</strong><p>A style plus travel can exceed ₩200k; Home Crown styles start at ₩50k, plus travel.</p></div></div>
+          </div>
+        </section>
+      </div>
+      <p class="data-note">Dashboard figures and bookings are illustrative samples, not live business data. Public booking requests are only saved in each visitor's browser and are not available here. <a href="/">Return to the public site</a>.</p>
+    </div>
+  </section>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>
